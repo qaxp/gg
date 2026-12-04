@@ -443,7 +443,7 @@ import CardWithHeader from '@/components/card-with-header/index.vue';
 import MarkDownEditor from '@/components/mkdown-editor/index.vue';
 import i18n from '@/lang';
 import { Dashboard } from '@/api/interface/dashboard';
-import { formatUptime } from '@/utils/date';
+import { dateFormatForSecond, formatUptime } from '@/utils/date';
 import { computeSize, computeSizeFromKBs } from '@/utils/size';
 import { jumpToPath } from '@/utils/router';
 import { copyText } from '@/utils/clipboard';

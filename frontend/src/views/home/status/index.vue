@@ -344,7 +344,7 @@
 import { Dashboard } from '@/api/interface/dashboard';
 import { computeSize } from '@/utils/size';
 import i18n from '@/lang';
-import { nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { nextTick, onBeforeUnmount, ref } from 'vue';
 import { useMediaQuery } from '@vueuse/core';
 import { routerToFileWithPath } from '@/utils/router';
 import { stopProcess } from '@/api/modules/process';
@@ -579,14 +579,6 @@ const loadTopMemData = async () => {
         memLoading = false;
     }
 };
-
-watch(
-    () => props.view,
-    () => {
-        onCpuPopoverHide();
-        onMemPopoverHide();
-    },
-);
 
 onBeforeUnmount(() => {
     if (cpuPopoverTimer) {

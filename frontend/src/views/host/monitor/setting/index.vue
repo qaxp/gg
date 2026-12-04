@@ -68,7 +68,7 @@
                                 <span class="input-help">{{ $t('monitor.defaultIOHelper') }}</span>
                             </el-form-item>
                             <el-form-item>
-                                <el-button v-permission v-node-admin @click="onClean('host')" icon="Delete">
+                                <el-button v-permission v-node-admin @click="onClean" icon="Delete">
                                     {{ $t('monitor.cleanMonitor') }}
                                 </el-button>
                             </el-form-item>
