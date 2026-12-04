@@ -1575,7 +1575,7 @@ func handleInstalledWithContext(ctx context.Context, appInstallList []model.AppI
 			continue
 		}
 
-		if sync && !localEngine && !doNotNeedSync(installed) {
+		if sync && !doNotNeedSync(installed) {
 			synAppInstall(containersMap, &installed, false)
 		}
 
@@ -1642,7 +1642,7 @@ func handleInstalledWithContext(ctx context.Context, appInstallList []model.AppI
 			if len(ignores) > 0 {
 				continue
 			}
-			if isCrossAppVersion(installed.App.Key, installed.Version, appDetail.Version) && !installed.App.CrossVersionUpdate {
+			if common.IsCrossVersion(installed.Version, appDetail.Version) && !installed.App.CrossVersionUpdate {
 				continue
 			}
 			versions = append(versions, appDetail.Version)
@@ -1657,7 +1657,7 @@ func handleInstalledWithContext(ctx context.Context, appInstallList []model.AppI
 			continue
 		}
 
-		versions = sortAppVersions(installed.App.Key, versions)
+		versions = common.GetSortedVersions(versions)
 		lastVersion := versions[0]
 
 		if installed.App.Key == constant.AppMysql || installed.App.Key == constant.AppMysqlCluster {
@@ -1672,10 +1672,10 @@ func handleInstalledWithContext(ctx context.Context, appInstallList []model.AppI
 			}
 		}
 
-		if isCrossAppVersion(installed.App.Key, installed.Version, lastVersion) {
+		if common.IsCrossVersion(installed.Version, lastVersion) {
 			installDTO.CanUpdate = installed.App.CrossVersionUpdate
 		} else {
-			installDTO.CanUpdate = isNewerAppVersion(installed.App.Key, lastVersion, installed.Version)
+			installDTO.CanUpdate = common.CompareVersion(lastVersion, installed.Version)
 		}
 
 		if updated {
@@ -2372,7 +2372,7 @@ func getAppVersions(key string, details []model.AppDetail) []string {
 		}
 		versionsRaw = append(versionsRaw, detail.Version)
 	}
-	versions = sortAppVersions(key, versionsRaw)
+	versions = common.GetSortedVersions(versionsRaw)
 	if hasLatest {
 		versions = append([]string{latestVersion}, versions...)
 	}

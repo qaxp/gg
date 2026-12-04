@@ -733,10 +733,10 @@ func (a *AppInstallService) GetUpdateVersions(req request.AppUpdateVersion) ([]d
 		if len(ignores) > 0 {
 			continue
 		}
-		if isCrossAppVersion(app.Key, install.Version, detail.Version) && !app.CrossVersionUpdate {
+		if common.IsCrossVersion(install.Version, detail.Version) && !app.CrossVersionUpdate {
 			continue
 		}
-		canUpgrade := isNewerAppVersion(app.Key, detail.Version, install.Version)
+		canUpgrade := common.CompareVersion(detail.Version, install.Version)
 		if canUpgrade {
 			if app.Key == constant.AppMysql {
 				majorVersion := getMajorVersion(install.Version)
