@@ -48,6 +48,9 @@ jobs:
         with:
           name: generated-frontend
           path: .
+      - run: bash utils/vm/helper/prepare.sh
+        if: matrix.module == 'agent'
+        working-directory: agent
       - run: go test ./...
         working-directory: ${{ matrix.module }}
 
