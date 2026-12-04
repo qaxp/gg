@@ -40,7 +40,7 @@
                         {{ networkData?.IPAM?.Driver || '-' }}
                     </el-descriptions-item>
                     <el-descriptions-item
-                        v-for="(config, index) in Object.values(networkData?.IPAM?.Config || [])"
+                        v-for="(config, index) in ipamConfigs"
                         :key="index"
                         :label="$t('container.subnet') + (index > 0 ? ' ' + (index + 1) : '')"
                     >
@@ -119,6 +119,12 @@ const activeTab = ref('overview');
 const networkData = ref<any>(null);
 const rawJson = ref('');
 
+interface NetworkIPAMConfig {
+    Subnet?: string;
+    Gateway?: string;
+    IPRange?: string;
+}
+
 interface DialogProps {
     data: any;
 }
@@ -162,6 +168,17 @@ const formatDate = (dateStr: string): string => {
         return dateStr;
     }
 };
+
+const ipamConfigs = computed<NetworkIPAMConfig[]>(() => {
+    const config = networkData.value?.IPAM?.Config;
+    if (Array.isArray(config)) {
+        return config as NetworkIPAMConfig[];
+    }
+    if (config && typeof config === 'object') {
+        return Object.values(config) as NetworkIPAMConfig[];
+    }
+    return [];
+});
 
 const containerList = computed(() => {
     if (!networkData.value?.Containers) {
